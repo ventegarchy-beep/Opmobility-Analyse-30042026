@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPmobility (OPM) — Analyse 30/04/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#04060f;--surface:#080c18;--surface2:#0d1226;--border:#131a30;
+    --heading:#eef0ff;--text:#b8bde0;--sub:#6872a8;
+    --green:#34d399;--red:#f87171;--yellow:#fbbf24;--orange:#fb923c;
+    --blue:#38bdf8;--purple:#c084fc;--indigo:#818cf8;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;font-size:15px;line-height:1.65}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 60px}
+
+  .hero{position:relative;padding:52px 36px 44px;border-bottom:1px solid var(--border);overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 40%,rgba(251,146,60,0.07) 0%,transparent 70%);pointer-events:none}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(251,146,60,0.10);border:1px solid rgba(251,146,60,0.3);border-radius:20px;padding:4px 16px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--orange);text-transform:uppercase;margin-bottom:18px}
+  h1{font-size:2.8rem;font-weight:700;color:var(--heading);letter-spacing:-.02em;line-height:1.1;margin-bottom:4px}
+  h1 span{color:var(--orange)}
+  .hero-ct{font-size:13px;color:var(--sub);margin-bottom:14px;padding:6px 0;border-bottom:1px solid var(--border)}
+  .hero-ct strong{color:var(--text)}
+  .tagline{font-size:1.05rem;color:var(--sub);font-style:italic;margin-bottom:22px;max-width:700px}
+  .course-line{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--heading);display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+  .dn-b{font-size:1rem;padding:4px 12px;border-radius:8px;background:rgba(248,113,113,0.12);color:var(--red);border:1px solid rgba(248,113,113,0.22)}
+  .hmeta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:var(--sub)}
+  .hmeta strong{color:var(--text)}
+  .npc{font-size:11px;color:#4a5080;font-style:italic;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+
+  /* EXDIV ALERT BOX */
+  .exdiv-box{background:rgba(251,191,36,0.08);border:2px solid rgba(251,191,36,0.4);border-radius:12px;padding:16px 22px;margin-top:18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .exdiv-big{font-family:'JetBrains Mono',monospace;font-size:1.8rem;font-weight:700;color:var(--yellow);flex-shrink:0;line-height:1}
+  .exdiv-sub{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--sub);margin-top:3px}
+  .exdiv-txt{font-size:13.5px;color:#fde68a;line-height:1.6}
+  .exdiv-txt strong{color:var(--yellow)}
+
+  /* STRIP */
+  .cat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  .cs{border-radius:10px;padding:14px 16px;border:1px solid;text-align:center}
+  .cs.g{background:rgba(52,211,153,0.07);border-color:rgba(52,211,153,0.25)}
+  .cs.o{background:rgba(251,146,60,0.07);border-color:rgba(251,146,60,0.25)}
+  .cs.b{background:rgba(56,189,248,0.07);border-color:rgba(56,189,248,0.25)}
+  .csl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+  .cs.g .csl{color:var(--green)}.cs.o .csl{color:var(--orange)}.cs.b .csl{color:var(--blue)}
+  .csv{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700}
+  .cs.g .csv{color:var(--green)}.cs.o .csv{color:var(--orange)}.cs.b .csv{color:var(--blue)}
+  .css2{font-size:11px;margin-top:4px;color:var(--sub)}
+
+  section{margin-top:42px}
+  .stitle{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .stitle::after{content:'';flex:1;height:1px;background:var(--border)}
+
+  .alert{display:flex;gap:12px;padding:14px 18px;border-radius:10px;margin-bottom:10px;border-left:3px solid;font-size:14px}
+  .alert .ico{font-size:1rem;flex-shrink:0;margin-top:1px}
+  .alert strong{display:block;font-size:12.5px;font-weight:700;margin-bottom:3px}
+  .ag{background:rgba(52,211,153,0.07);border-color:var(--green);color:#a7f3d0}.ag strong{color:var(--green)}
+  .aw{background:rgba(251,191,36,0.07);border-color:var(--yellow);color:#fde68a}.aw strong{color:var(--yellow)}
+  .ar{background:rgba(248,113,113,0.07);border-color:var(--red);color:#fecaca}.ar strong{color:var(--red)}
+  .ab{background:rgba(56,189,248,0.07);border-color:var(--blue);color:#bae6fd}.ab strong{color:var(--blue)}
+  .ao{background:rgba(251,146,60,0.07);border-color:var(--orange);color:#fed7aa}.ao strong{color:var(--orange)}
+
+  .kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 14px 14px}
+  .kl{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+  .kv{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--heading);line-height:1}
+  .kd{font-size:11px;margin-top:5px}
+  .ku{color:var(--green)}.kdn{color:var(--red)}.kn{color:var(--sub)}.kw{color:var(--yellow)}.ki{color:var(--indigo)}.ko{color:var(--orange)}.kb{color:var(--blue)}
+  .ks{font-size:11px;color:var(--sub);margin-top:3px}
+
+  /* RÉSULTATS BOX */
+  .res-box{background:var(--surface);border:2px solid rgba(251,146,60,0.3);border-radius:14px;padding:24px;margin-top:14px;position:relative;overflow:hidden}
+  .res-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--green))}
+  .res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+  .rk{background:rgba(251,146,60,0.07);border:1px solid rgba(251,146,60,0.2);border-radius:10px;padding:14px;text-align:center}
+  .rkl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+  .rkv{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--orange)}
+  .rkv.g{color:var(--green)}.rkv.b{color:var(--blue)}
+  .rks{font-size:11.5px;color:#6872a8;margin-top:4px}
+
+  /* GÉOGRAPHIES */
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{background:var(--surface2);color:var(--sub);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:9px 14px;text-align:left;border-bottom:1px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid rgba(19,26,48,0.6);color:var(--text);vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  .dt{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:12px}
+  .dt td{color:#6872a8}
+
+  /* FIBONACCI */
+  .fw{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:12px}
+  .fw h3{font-size:1rem;font-weight:700;color:var(--heading);margin-bottom:6px}
+  .fw p{font-size:13px;color:var(--sub);margin-bottom:14px}
+  .frow{display:grid;grid-template-columns:110px 1fr 90px;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(19,26,48,0.5)}
+  .frow:last-child{border-bottom:none}
+  .frow.cours{background:rgba(251,146,60,0.08);border-radius:7px;padding:9px 10px;margin:2px -10px;border:1px solid rgba(251,146,60,0.3)}
+  .frow.sup{background:rgba(52,211,153,0.04);border-radius:6px;padding:7px 10px;margin:1px -10px;border:1px solid rgba(52,211,153,0.18)}
+  .frow.res{background:rgba(56,189,248,0.04);border-radius:6px;padding:7px 10px;margin:1px -10px;border:1px solid rgba(56,189,248,0.18)}
+  .frow.ath{background:rgba(251,191,36,0.04);border-radius:6px;padding:7px 10px;margin:1px -10px;border:1px solid rgba(251,191,36,0.18)}
+  .flvl{font-family:'JetBrains Mono',monospace;font-size:11px;color:#6872a8;font-weight:600}
+  .frow.cours .flvl{color:var(--orange);font-weight:700}
+  .frow.res .flvl{color:var(--blue)}
+  .frow.sup .flvl{color:var(--green)}
+  .frow.ath .flvl{color:var(--yellow)}
+  .fbw{background:rgba(255,255,255,0.04);border-radius:4px;height:7px}
+  .fb{height:7px;border-radius:4px}
+  .frow.cours .fb{background:var(--orange)}
+  .frow.res .fb{background:rgba(56,189,248,0.4)}
+  .frow.sup .fb{background:rgba(52,211,153,0.4)}
+  .frow.ath .fb{background:rgba(251,191,36,0.3)}
+  .fb.n{background:rgba(129,140,248,0.15)}
+  .fp{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:var(--text);text-align:right}
+  .frow.cours .fp{color:var(--orange);font-size:.95rem}
+  .frow.res .fp{color:var(--blue)}
+  .frow.sup .fp{color:var(--green)}
+  .frow.ath .fp{color:var(--yellow)}
+  .fnote{margin-top:12px;font-size:12.5px;color:var(--sub);padding:11px 14px;background:rgba(251,146,60,0.05);border-radius:8px;border-left:3px solid rgba(251,146,60,0.35);line-height:1.6}
+
+  /* PERSPECTIVES */
+  .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+  .pc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px}
+  .pc h4{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+  .pct{color:var(--yellow)}.pmt{color:var(--orange)}.plt{color:var(--green)}
+  .pc .hor{font-size:10.5px;color:var(--sub);margin-bottom:12px}
+  .pc ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .pc ul li{font-size:13px;color:#6872a8;padding-left:14px;position:relative}
+  .pc ul li::before{content:'›';position:absolute;left:0;font-weight:700;color:var(--orange)}
+
+  /* VERDICT */
+  .verdict{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;margin-top:12px;position:relative;overflow:hidden}
+  .verdict::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--green))}
+  .verdict h3{font-size:1rem;font-weight:700;color:var(--heading);margin-bottom:12px}
+  .verdict p{font-size:14px;color:#6872a8;line-height:1.75;margin-bottom:12px}
+  .conclu{background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.2);border-radius:10px;padding:16px 20px;margin-top:18px;font-size:13.5px;color:#fde68a;line-height:1.7}
+  .conclu .clabel{color:var(--yellow);display:block;margin-bottom:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+  .conclu .cline{display:block;color:var(--heading);margin-bottom:6px;font-size:14px}
+  .sw{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+  .sb{width:72px;height:72px;border-radius:50%;border:3px solid var(--orange);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(251,146,60,0.08);flex-shrink:0}
+  .sb .sn{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--orange);line-height:1}
+  .sb .sl{font-size:9px;color:var(--sub);text-transform:uppercase;letter-spacing:.06em}
+  .sd{font-size:13.5px;color:var(--sub)}
+  .sd strong{color:var(--heading);display:block;font-size:1rem;margin-bottom:3px}
+
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .tg{background:rgba(52,211,153,0.12);color:var(--green)}
+  .ty{background:rgba(251,191,36,0.12);color:var(--yellow)}
+  .to{background:rgba(251,146,60,0.12);color:var(--orange)}
+  .tb{background:rgba(56,189,248,0.12);color:var(--blue)}
+  .tr{background:rgba(248,113,113,0.12);color:var(--red)}
+
+  footer{background:var(--surface);border-top:1px solid var(--border);margin-top:50px;padding:22px;font-size:11.5px;color:#4a5080;line-height:1.65}
+  @media(max-width:700px){
+    h1{font-size:2rem}
+    .kg,.cat-strip,.res-grid,.pg{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="badge">🚗 Équipementier automobile · Industrie/BESS · SBF 120 · EBITDA 1 Md€ · FCF 297 M€ · Ex-div 0,49€ le 28/04</div>
+  <h1>OP<span>mobility</span></h1>
+  <p class="hero-ct">Analyse CT / MT / LT — <strong>30/04/2026 10h25</strong> · PRT Temps Réel 10:25:42 · ⚠️ Ex-dividende 0,49 € le 28/04/2026</p>
+  <p class="tagline">Leader mondial de la mobilité durable. 4 segments : Exterior & Lighting · Modules · Powertrain · OP'nSoft. 150 usines · 40 centres R&D · ~130 000 collaborateurs. CA économique 11,5 Mds€. EBITDA franchit le milliard en 2025. Félicie Burelle DG. Diversification Asie + Amériques accélérée.</p>
+
+  <div class="course-line">
+    <span>14,01 €</span>
+    <span class="dn-b">▼ −0,21 %</span>
+    <span style="font-size:.85rem;color:var(--sub);font-family:'Exo 2',sans-serif;font-weight:400">OPM · Euronext Paris · SBF 120 · CAC Mid 60 · Cap ~1,4 Mds€</span>
+  </div>
+  <div class="hmeta">
+    <span>📅 <strong>30 avril 2026 — 10h25</strong></span>
+    <span>📊 RSI : <strong>45,96</strong> neutre · MACD : <strong>−0,787</strong> négatif</span>
+    <span>🔬 <strong>ISIN</strong> FR0000124570 · Levallois-Perret · Famille Burelle</span>
+    <span>💹 Fib 61,8% (13,40€) ✅ · T1 2026 : −0,4% cc dans marché −3,4%</span>
+  </div>
+
+  <!-- EX-DIV WARNING -->
+  <div class="exdiv-box">
+    <div>
+      <div class="exdiv-big">0,49 €</div>
+      <div class="exdiv-sub">Ex-div 28/04/2026</div>
+    </div>
+    <div class="exdiv-txt">
+      <strong>⚠️ Dividende 0,49 € détaché il y a 2 jours (28 avril 2026)</strong> — le cours actuel de 14,01 € intègre déjà l'effet mécanique du détachement (−0,49 € théorique). À ajuster mentalement pour toute comparaison : le cours pré-ex-div était d'environ 14,50 €. Mise en paiement début mai 2026. Rendement ~3,3% au cours pré-ex-div · Distribution 37,7%.
+    </div>
+  </div>
+
+  <div class="cat-strip">
+    <div class="cs g">
+      <div class="csl">✅ EBITDA FY2025</div>
+      <div class="csv">1 001 M€</div>
+      <div class="css2">+7,7% · Franchit le milliard · Marge 9,8%</div>
+    </div>
+    <div class="cs o">
+      <div class="csl">📊 T1 2026</div>
+      <div class="csv">2 834 M€</div>
+      <div class="css2">−0,4% cc · Marché −3,4% · Surperf. +3 pts</div>
+    </div>
+    <div class="cs b">
+      <div class="csl">🎯 TP ICAP Midcap</div>
+      <div class="csv">Conserver · 15 €</div>
+      <div class="css2">+7% vs cours · Confirmé 21/04/2026</div>
+    </div>
+  </div>
+
+  <p class="npc" style="margin-top:14px">⚠️ NPC — Analyse personnelle à titre informatif uniquement. Pas un conseil en investissement. DYOR. ⚠️ Ex-dividende 0,49 € détaché le 28/04/2026 — cours ajusté.</p>
+</header>
+
+<!-- ALERTES -->
+<section>
+  <div class="stitle">Alertes</div>
+
+  <div class="alert aw">
+    <span class="ico">⚠️</span>
+    <div><strong>Ex-dividende 0,49 € détaché le 28/04/2026 — Cours actuel ajusté de ce montant · Rappel essentiel pour l'analyse technique</strong>
+    Le dividende de 0,49 € par action a été détaché le mardi 28 avril 2026 (avant-hier). Le cours actuel de 14,01 € intègre mécaniquement cet ajustement. En termes de comparaison : le cours pré-ex-div était ~14,50 €. Tout retour vers 14,50 € serait un simple comblement du gap ex-dividende, sans création de valeur nouvelle. Les niveaux Fibonacci visibles sur le graphique PRT ont été tracés avant le détachement — les supports et résistances sont donc à lire en tenant compte de ce −0,49 € mécanique.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">📈</span>
+    <div><strong>FY2025 — EBITDA 1 001 M€ (+7,7%) · Marge opérationnelle 490 M€ (+11,4%) · FCF 297 M€ (+20,7%) · Dette nette −167 M€</strong>
+    Résultats FY2025 publiés le 25/02/2026 — excellente performance dans un marché automobile difficile. L'EBITDA franchit symboliquement le milliard d'euros pour la première fois. La marge opérationnelle progresse de 50 M€ (+11,4%). Le FCF de 297 M€ est en forte hausse (+20,7%), portant la réduction de la dette à −167 M€. Le levier tombe à 1,4× l'EBITDA (vs 1,7× fin 2024). Le groupe dispose de 2,5 Mds€ de liquidités (tréso + lignes non tirées), sans covenant. La structure financière est robuste.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">🌍</span>
+    <div><strong>T1 2026 — CA 2 834 M€ (−0,4% cc) dans un marché −3,4% · Surperformance de +3 pts · Objectifs 2026 confirmés</strong>
+    Publication du 21/04/2026. OPmobility surperforme le marché automobile de +3 points au T1 2026 : −0,4% dans un marché mondial en baisse de −3,4%. Les activités Modules (+2,6%) et Powertrain (+5,5%) compensent le recul d'Exterior & Lighting (−5,1%). Géographiquement : Amérique du Nord +4,9%, Asie hors Chine +14,8%, Chine −1,8%, Europe −5,2%. Les joint-ventures progressent de +18,2% cc (Chine + Corée). Objectifs 2026 maintenus malgré les tensions géopolitiques au Moyen-Orient (aucun site de production dans la zone).</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">🏭</span>
+    <div><strong>Diversification stratégique accélérée — Amérique du Nord · Asie · Constructeurs chinois en Europe · Contrat batteries USA</strong>
+    OPmobility accélère sa diversification géographique et clients : Amérique du Nord (modules hybrides batteries USA · +4,9% T1 2026), Asie hors Chine (+14,8%), constructeurs chinois s'implantant en Europe (Chery en Espagne). Le groupe a remporté un contrat majeur aux USA pour fournir des packs batteries 350V pour véhicules hybrides d'un constructeur mondial. Finalisation au T2 2026 de l'extension des activités YFPO (JV) vers assemblage de modules, éclairage signature, solutions décoratives.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">💚</span>
+    <div><strong>Neutralité carbone scopes 1 & 2 atteinte en 2025 · Responsabilité ESG intégrée · Score ESG "Bon" (Boursorama)</strong>
+    Objectif de neutralité carbone sur les scopes 1 et 2 atteint en 2025 pour l'ensemble du groupe (y compris les acquisitions Lighting de 2022). Engagement fort sur les aspects ESG qui devient un critère de sélection important pour les grands constructeurs automobiles (qualification fournisseur). Score ESG "Bon" selon la page Boursorama de la valeur.</div>
+  </div>
+
+  <div class="alert ao">
+    <span class="ico">⚠️</span>
+    <div><strong>Europe −5,2% au T1 2026 · Marché automobile structurellement challengé · Transition VE plus lente que prévu · Tensions douanières USA</strong>
+    Le principal marché d'OPmobility (l'Europe) recule de −5,2% au T1 2026. La transition vers les véhicules électriques est plus lente que prévue et génère des incertitudes sur les volumes de production. Les tensions géopolitiques (droits de douane USA) créent une visibilité limitée sur les volumes, ce qui a poussé OPmobility à maîtriser ses investissements en 2025 (−60 M€ capex). Chine : −1,8% dans un contexte de concurrence intense des constructeurs locaux.</div>
+  </div>
+</section>
+
+<!-- KPI -->
+<section>
+  <div class="stitle">KPIs Clés — FY2025 + T1 2026 + Données Marché 30/04/2026</div>
+  <div class="kg">
+    <div class="kpi"><div class="kl">Cours (TR 10:25)</div><div class="kv">14,01 €</div><div class="kd kdn">▼ −0,21% · ex-div −0,49€</div><div class="ks">PRT Temps Réel</div></div>
+    <div class="kpi"><div class="kl">RSI(14)</div><div class="kv">45,96</div><div class="kd kn">Neutre</div><div class="ks">Légèrement sous 50</div></div>
+    <div class="kpi"><div class="kl">MACD ZéroLag</div><div class="kv">−0,787</div><div class="kd kdn">Négatif</div><div class="ks">Signal baissier CT</div></div>
+    <div class="kpi"><div class="kl">CA éco. FY2025</div><div class="kv">11 537 M€</div><div class="kd ku">+1,7% cc</div><div class="ks">4 Business groups</div></div>
+    <div class="kpi"><div class="kl">EBITDA FY2025</div><div class="kv">1 001 M€</div><div class="kd ku">▲ +7,7% · 9,8%</div><div class="ks">Franchise le milliard !</div></div>
+    <div class="kpi"><div class="kl">Marge opérat.</div><div class="kv">490 M€</div><div class="kd ku">▲ +11,4%</div><div class="ks">+50 M€ vs 2024</div></div>
+    <div class="kpi"><div class="kl">FCF FY2025</div><div class="kv">297 M€</div><div class="kd ku">▲ +20,7%</div><div class="ks">2,9% du CA · Fort</div></div>
+    <div class="kpi"><div class="kl">Dette nette</div><div class="kv">1 409 M€</div><div class="kd ku">▼ −167 M€</div><div class="ks">Levier 1,4× EBITDA</div></div>
+    <div class="kpi"><div class="kl">Liquidités</div><div class="kv">2,5 Mds€</div><div class="kd ku">Tréso + lignes</div><div class="ks">Maturité moy. 4 ans · Sans covenant</div></div>
+    <div class="kpi"><div class="kl">T1 2026 CA éco.</div><div class="kv">2 834 M€</div><div class="kd ku">Marché −3,4%</div><div class="ks">Surperf. +3 pts</div></div>
+    <div class="kpi"><div class="kl">TP ICAP Midcap</div><div class="kv">15 €</div><div class="kd kn">Conserver</div><div class="ks">+7% vs cours · 21/04</div></div>
+    <div class="kpi"><div class="kl">Dividende FY2025</div><div class="kv">0,49 €</div><div class="kd kw">Ex-div 28/04</div><div class="ks">Rendement ~3,3%</div></div>
+  </div>
+</section>
+
+<!-- RÉSULTATS FY2025 -->
+<section>
+  <div class="stitle">FY2025 — Résultats Publiés 25/02/2026</div>
+  <div class="res-box">
+    <h3 style="color:var(--orange);font-size:1rem;font-weight:700;margin-bottom:6px">⚡ FY2025 — EBITDA franchit le milliard · FCF record · Désendettement accéléré</h3>
+    <p style="color:#fed7aa;font-size:13px;margin-bottom:4px">Très bonne exécution opérationnelle dans un marché difficile. Félicie Burelle confirmée DG pour son prochain mandat (3 ans).</p>
+    <div class="res-grid">
+      <div class="rk">
+        <div class="rkl">CA économique</div>
+        <div class="rkv">11 537 M€</div>
+        <div class="rks">+1,7% cc</div>
+      </div>
+      <div class="rk">
+        <div class="rkl">EBITDA</div>
+        <div class="rkv g">1 001 M€</div>
+        <div class="rks">+7,7% · 9,8% du CA</div>
+      </div>
+      <div class="rk">
+        <div class="rkl">FCF</div>
+        <div class="rkv g">297 M€</div>
+        <div class="rks">+20,7% · 2,9% du CA</div>
+      </div>
+      <div class="rk">
+        <div class="rkl">Dette nette</div>
+        <div class="rkv b">1 409 M€</div>
+        <div class="rks">−167 M€ · 1,4× EBITDA</div>
+      </div>
+    </div>
+    <div style="background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.18);border-radius:8px;padding:12px 16px;font-size:13px;color:#a7f3d0;line-height:1.6">
+      <strong style="color:var(--green)">Guidance 2026 :</strong> Le groupe vise en 2026 une amélioration de la marge opérationnelle, du résultat net part du groupe, du FCF et de la dette nette par rapport à 2025. Ces objectifs ont été confirmés lors de la publication du T1 2026 le 21/04/2026. La visibilité sur les volumes reste limitée en raison des hausses de droits de douane USA — OPmobility a donc décidé de maîtriser ses investissements plutôt que de les accélérer.
+    </div>
+  </div>
+</section>
+
+<!-- T1 2026 PAR GÉOGRAPHIE -->
+<section>
+  <div class="stitle">T1 2026 — CA par Géographie et par Segment (21/04/2026)</div>
+  <div class="dt">
+    <table>
+      <thead><tr><th>Segment / Zone</th><th>Évolution T1 2026 cc</th><th>Lecture</th></tr></thead>
+      <tbody>
+        <tr><td><strong style="color:var(--heading)">Total CA économique</strong></td><td><span class="tag to">−0,4% cc</span></td><td>Marché mondial −3,4% → surperformance +3 pts</td></tr>
+        <tr><td>Exterior & Lighting</td><td><span class="tag tr">−5,1% cc</span></td><td>Bases SOP défavorables · Lighting pas encore lancé</td></tr>
+        <tr><td>Modules</td><td><span class="tag tg">+2,6% cc</span></td><td>Solide · Amérique du Nord</td></tr>
+        <tr><td>Powertrain</td><td><span class="tag tg">+5,5% cc</span></td><td>Dynamique · Électrification hybride</td></tr>
+        <tr><td>🇺🇸 Amérique du Nord</td><td><span class="tag tg">+4,9% cc</span></td><td>Moteur de croissance · Batteries hybrides</td></tr>
+        <tr><td>🌏 Asie hors Chine</td><td><span class="tag tg">+14,8% cc</span></td><td>Forte dynamique · Corée du Sud · Inde</td></tr>
+        <tr><td>🇨🇳 Chine</td><td><span class="tag tr">−1,8% cc</span></td><td>Concurrence locale intense · JV +18,2% compense</td></tr>
+        <tr><td>🇪🇺 Europe</td><td><span class="tag tr">−5,2% cc</span></td><td>Principal marché · Marché auto en baisse</td></tr>
+        <tr><td>Joint-ventures (JV)</td><td><span class="tag tg">+18,2% cc</span></td><td>Chine + Corée du Sud · Très bon</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FIBONACCI -->
+<section>
+  <div class="stitle">Analyse Technique — Fibonacci (1S · PRT) · ⚠️ Lecture ex-div</div>
+  <div class="fw">
+    <h3>Fib (6,69€ = 0% → 17,55€ = 100%) — Cours 14,01€ au-dessus du 61,8% (13,40€) · ⚠️ Ex-div 0,49€ le 28/04</h3>
+    <p>Le cours est structurellement au-dessus du Golden Ratio Fibonacci (61,8% = 13,40 €) — signal positif LT. Cependant, le cours intègre déjà l'ex-dividende de 0,49 € du 28/04. RSI 45,96 neutre · MACD −0,787 négatif. La résistance immédiate est le niveau 14,56 € (horizontal PRT).</p>
+
+    <div class="frow ath"><div class="flvl">100% — Cible LT</div><div class="fbw"><div class="fb" style="width:100%;background:rgba(251,191,36,0.3)"></div></div><div class="fp">17,55 €</div></div>
+    <div class="frow res"><div class="flvl">Horizontal PRT</div><div class="fbw"><div class="fb" style="width:95%;background:rgba(56,189,248,0.2)"></div></div><div class="fp">16,96 € ← résistance forte</div></div>
+    <div class="frow res"><div class="flvl">Horizontaux PRT</div><div class="fbw"><div class="fb" style="width:77%;background:rgba(56,189,248,0.25)"></div></div><div class="fp">15,18 · 14,88 €</div></div>
+    <div class="frow res"><div class="flvl">Horizontal PRT</div><div class="fbw"><div class="fb" style="width:72%;background:rgba(56,189,248,0.3)"></div></div><div class="fp">14,56 € ← résistance CT</div></div>
+    <div class="frow cours"><div class="flvl">↑ Cours (ex-div)</div><div class="fbw"><div class="fb" style="width:67.2%"></div></div><div class="fp">14,01 € ← (≈ 14,50€ pré-div)</div></div>
+    <div class="frow sup"><div class="flvl">61,8% — Golden Ratio ✅</div><div class="fbw"><div class="fb" style="width:61.8%;background:rgba(52,211,153,0.4)"></div></div><div class="fp">13,40 € ← support LT clé</div></div>
+    <div class="frow sup"><div class="flvl">Horizontal PRT</div><div class="fbw"><div class="fb" style="width:44%;background:rgba(52,211,153,0.25)"></div></div><div class="fp">11,26 € ← support fort</div></div>
+    <div class="frow"><div class="flvl">50%</div><div class="fbw"><div class="fb n" style="width:50%"></div></div><div class="fp">12,12 €</div></div>
+    <div class="frow"><div class="flvl">38,2%</div><div class="fbw"><div class="fb n" style="width:38.2%"></div></div><div class="fp">10,84 €</div></div>
+
+    <div class="fnote">
+      <strong style="color:var(--orange)">Lecture technique avec ex-div :</strong> Le cours de 14,01 € correspond économiquement à ~14,50 € en pré-ex-div. La résistance CT est 14,56 € (horizontal PRT). <strong>Support LT critique : 13,40 € (61,8% Fib)</strong> — un cassage de ce niveau en clôture serait un signal baissier structurel important. <strong>Résistances :</strong> 14,56 € (horizontal PRT) → 15,18 € → 16,96 € (horizontal rouge PRT). MACD à −0,787 négatif — pas de signal d'achat technique immédiat. RSI 45,96 neutre — consolidation.
+    </div>
+  </div>
+</section>
+
+<!-- PERSPECTIVES -->
+<section>
+  <div class="stitle">Perspectives Court / Moyen / Long Terme</div>
+  <div class="pg">
+    <div class="pc">
+      <h4 class="pct">Court Terme</h4>
+      <div class="hor">1–8 semaines</div>
+      <ul>
+        <li>⚠️ Comblement gap ex-div (~14,50 €)</li>
+        <li>Résistance : 14,56 € (horizontal PRT)</li>
+        <li>Support : 13,40 € (61,8% Fib · clé)</li>
+        <li>MACD − · RSI neutre · pas de catalyseur CT</li>
+        <li>Résultats S1 2026 : calendrier à confirmer</li>
+        <li>Marché auto européen toujours sous pression</li>
+      </ul>
+    </div>
+    <div class="pc">
+      <h4 class="pmt">Moyen Terme</h4>
+      <div class="hor">3–9 mois</div>
+      <ul>
+        <li>Guidance 2026 confirmée · amélioration tous agrégats</li>
+        <li>Finalisation JV YFPO T2 2026 · modules + éclairage</li>
+        <li>Batteries hybrides USA : 1ers revenus nouveaux contrats</li>
+        <li>Désendettement continu (1,4× → &lt;1,3×?)</li>
+        <li>Cibles MT : 15,18 € → 16,96 € (horizontal PRT)</li>
+        <li>TP ICAP Midcap Conserver 15 €</li>
+      </ul>
+    </div>
+    <div class="pc">
+      <h4 class="plt">Long Terme</h4>
+      <div class="hor">1–3 ans</div>
+      <ul>
+        <li>Diversification USA + Asie = moins d'Europe</li>
+        <li>Éclairage : croissance élevée post-lancements</li>
+        <li>Hydrogène (H2-Power) : optionalité LT</li>
+        <li>FCF en croissance → dividende progressif</li>
+        <li>Cible LT : 17,55 € (100% Fib)</li>
+        <li>⚠️ Risque : marché auto mondial structurel</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- VERDICT -->
+<section>
+  <div class="stitle">Mon Avis Personnel</div>
+  <div class="verdict">
+    <div class="sw">
+      <div class="sb">
+        <div class="sn">7</div>
+        <div class="sl">/10</div>
+      </div>
+      <div class="sd">
+        <strong>Équipementier automobile de qualité · EBITDA 1 Md€ · FCF fort · Désendettement régulier · Diversification géographique en cours · Valorisation attractive · Ex-dividende à intégrer · Marché auto européen pesant à CT</strong>
+      </div>
+    </div>
+
+    <h3>Un industriel solide qui surperforme son marché :</h3>
+    <p>OPmobility est l'un des rares équipementiers automobiles à avoir démontré sa capacité à améliorer ses marges dans un environnement difficile. En 2025, avec un marché automobile mondial sous pression, le groupe a réussi à faire progresser sa marge opérationnelle de +11,4% (490 M€), son EBITDA de +7,7% (franchissant symboliquement le milliard) et son FCF de +20,7% (297 M€). Au T1 2026, dans un marché en baisse de −3,4%, OPmobility n'a reculé que de −0,4% — soit une surperformance de 3 points. Cette résilience s'explique par la diversification géographique (Amérique du Nord +4,9%, Asie hors Chine +14,8%), le positionnement sur les modules et le powertrain hybride, et l'excellence opérationnelle managée par Félicie Burelle. La valorisation actuelle (~7× l'EBITDA, ~5× le FCF) est peu exigeante pour la qualité du groupe.</p>
+
+    <h3 style="margin-top:14px">Les points de vigilance :</h3>
+    <p>L'exposition à l'Europe (−5,2% T1 2026) reste le principal frein à court terme — c'est le marché principal d'OPmobility et il est en baisse structurelle liée aux incertitudes sur la transition VE. Les tensions sur les droits de douane USA créent une volatilité des volumes. Le MACD négatif (−0,787) et le RSI sous 50 signalent une consolidation technique plutôt qu'une accélération haussière à CT. La dette nette à 1 409 M€ (1,4× EBITDA) reste à surveiller même si la trajectoire est clairement positive. Enfin, le cours intègre l'ex-dividende de 0,49 € du 28/04 — le niveau pré-ex-div de ~14,50 € est la vraie référence pour l'analyse.</p>
+
+    <div class="conclu">
+      <span class="clabel">⚡ Niveaux Techniques & Catalyseurs</span>
+      <span class="cline">⚠️ EX-DIV 0,49€ le 28/04 · Cours 14,01€ ≈ 14,50€ pré-ex-div · SUPPORT LT : 13,40€ (61,8% Fib · clé)</span>
+      <span class="cline">RÉSISTANCES : 14,56€ (PRT · court terme) → 15,18€ → 16,96€ (horizontal fort) → 17,55€ (Fib 100%)</span>
+      <span style="color:#fde68a">
+        ✅ <strong style="color:var(--green)">Fondamentaux solides</strong> : EBITDA 1 Md€ · FCF 297 M€ · Levier 1,4× · Guidance 2026 confirmée<br>
+        📊 <strong style="color:var(--yellow)">T1 2026</strong> : Surperforme le marché de +3 pts · Diversification Amériques + Asie validée<br>
+        ⚠️ <strong style="color:var(--yellow)">Signal technique CT</strong> : MACD −0,787 · RSI 45 · MACD négatif = consolidation, pas d'accélération<br>
+        🎯 TP ICAP Midcap : Conserver · 15 € (+7%) · Confirmation post-T1<br>
+        📅 Dividende 0,49 € : paiement début mai 2026 (ex-div 28/04 déjà intégré dans le cours)<br>
+        ⚠️ Europe −5,2% · Marché auto mondial sous pression · Droits douane USA · Risque macro
+      </span>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div style="max-width:980px;margin:0 auto;padding:0 20px">
+    <strong style="color:#6872a8;font-size:12px">Sources documentées et vérifiées :</strong><br>
+    Graphique ProRealTime 1S OPM (30/04/2026 10:25, Temps Réel) · RSI 45,96 · MACD Zéro Lag −0,787 · Cours 14,01€ (−0,21%) · ⚠️ Ex-div 0,49€ détaché 28/04/2026 · Fib (6,69€=0% → 17,55€=100%) : 61,8%=13,40€ · 50%=12,12€ · 38,2%=10,84€ · 23,6%=9,25€ · Horizontaux PRT : 16,96€ · 15,18€ · 14,88€ · 14,56€ · 11,26€ ·
+    <strong>FY2025 (25/02/2026) :</strong> CA économique 11 537 M€ (+1,7% cc) · Marge opérationnelle 490 M€ (+11,4%) · EBITDA 1 001 M€ (+7,7% · marge 9,8%) · FCF 297 M€ (+20,7%) · Dette nette 1 409 M€ (−167 M€, levier 1,4× EBITDA) · Tréso 584 M€ + lignes 1,9 Mds€ = 2,5 Mds€ liquidités (maturité moy. 4 ans, sans covenant) · Capex −60 M€ = 4,4% du CA · Dividende 0,49 €/action (distribution 37,7%) · Félicie Burelle DG confirmée pour 3 ans · Neutralité carbone scopes 1&2 atteinte · Remboursement Schuldschein 395 M€ · Émission obligataire 300 M€ (aug. 2025, échéance 2031) (webdisclosure.fr, 25/02/2026 ; opmobility.com) ·
+    <strong>T1 2026 (21/04/2026) :</strong> CA éco. 2 834 M€ (−0,4% cc) dans marché −3,4% · Exterior & Lighting −5,1% · Modules +2,6% · Powertrain +5,5% · Amér. du Nord +4,9% · Asie hors Chine +14,8% · Chine −1,8% · Europe −5,2% · JV +18,2% cc · Objectifs 2026 confirmés · Finalisation YFPO T2 2026 (boursorama.com, 21/04/2026) ·
+    TP ICAP Midcap : Conserver, obj. 15€ (zonebourse.com, 21/04/2026) · ISIN FR0000124570 · SBF 120 · CAC Mid 60 · Cap ~1,4 Mds€ · 150 usines · 40 centres R&D · Famille Burelle · 4 BG : Exterior & Lighting, Modules, Powertrain, OP'nSoft · Hydrogène (H2-Power) · Contrat batteries 350V USA (opmobility.com) · Score ESG "Bon" (Boursorama)
+    <br><br>
+    <span style="color:#3a4060">Analyse réalisée le <strong style="color:#4a5080">30 avril 2026 à 10h25</strong> · NPC — Pas un conseil en investissement · DYOR · ⚠️ Ex-dividende 0,49€ intégré dans le cours · Performances passées ne préjugent pas des performances futures.</span>
+  </div>
+</footer>
+
+</body>
+</html>
